@@ -11,7 +11,7 @@ import (
 )
 
 func TestParseListingsExtractsSINEVacancy(t *testing.T) {
-	html := `<html><body><div>VENDEDOR - ANTARES</div><div>Ver mais...</div><div>#7756</div><div>Escolaridade mínima: Nível Médio completo</div><div>Bairro da vaga: Antares</div><div>Data limite para se candidatar: 31/12/2026</div></body></html>`
+	html := `<html><body><div>VENDEDOR - ANTARES</div><div>Ver mais...</div><div>#7756</div><div>Escolaridade mínima: Nível Médio completo</div><div>Bairro da vaga: Antares</div><div>Data limite para se candidatar: 31/12/2099</div></body></html>`
 	jobs := ParseListings(html)
 	if len(jobs) != 1 { t.Fatalf("got %d jobs, want 1", len(jobs)) }
 	if !strings.Contains(strings.ToLower(jobs[0].Title), "vendedor") { t.Fatalf("unexpected title: %q", jobs[0].Title) }
@@ -55,7 +55,7 @@ func TestParseListingsHandlesHeadingSplitAcrossHTMLTags(t *testing.T) {
 		<div><span>ENCANADOR - </span><strong>MANGABEIRAS</strong><span> : 2 vaga(s)</span></div>
 		<div>Escolaridade mínima: Sem escolaridade - não alfabetizado</div>
 		<div>Bairro da vaga: Jatiúca</div>
-		<div>Data limite para se candidatar: 23/10/2026</div>
+		<div>Data limite para se candidatar: 23/10/2099</div>
 	</body></html>`
 	jobs := ParseListings(html)
 	if len(jobs) != 1 {
@@ -71,7 +71,7 @@ func TestParseListingsHandlesHeadingSplitAcrossHTMLTags(t *testing.T) {
 
 func TestParseListingsRemovesEscapedStyleBeforeParsing(t *testing.T) {
 	// Some portal responses HTML-escape the page, including the style tag.
-	raw := `&lt;html&gt;&lt;head&gt;&lt;style&gt;.panel { background-color: white; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div&gt;ENCANADOR - MANGABEIRAS : 2 vaga(s)&lt;/div&gt;&lt;div&gt;#7798&lt;/div&gt;&lt;div&gt;Bairro da vaga: Jatiúca&lt;/div&gt;&lt;div&gt;Data limite para se candidatar: 23/10/2026&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;`
+	raw := `&lt;html&gt;&lt;head&gt;&lt;style&gt;.panel { background-color: white; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div&gt;ENCANADOR - MANGABEIRAS : 2 vaga(s)&lt;/div&gt;&lt;div&gt;#7798&lt;/div&gt;&lt;div&gt;Bairro da vaga: Jatiúca&lt;/div&gt;&lt;div&gt;Data limite para se candidatar: 23/10/2099&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;`
 	jobs := ParseListings(raw)
 	if len(jobs) != 1 {
 		t.Fatalf("got %d jobs, want 1", len(jobs))
